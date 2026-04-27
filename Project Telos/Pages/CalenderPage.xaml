@@ -1,0 +1,27 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Project_Telos.Pages.CalenderPage"
+             Title="Calendar"
+             BackgroundColor="Black">
+    <VerticalStackLayout Padding="12" Spacing="10">
+        <Label Text="Calendar" FontSize="24" TextColor="Yellow" HorizontalOptions="Center" />
+
+        <CollectionView x:Name="CalendarCollectionView" SelectionMode="None">
+            <CollectionView.ItemTemplate>
+                <DataTemplate>
+                    <Border Padding="10" Margin="4" BackgroundColor="Transparent">
+                        <VerticalStackLayout>
+                            <Label Text="{Binding Title}" FontAttributes="Bold" TextColor="Yellow" />
+                            <Label Text="{Binding Location}" FontSize="12" TextColor="Yellow" />
+                            <Label Text="{Binding Start, StringFormat='Start: {0:g}'}" FontSize="12" TextColor="Yellow" />
+                            <Label Text="{Binding End, StringFormat='End: {0:g}'}" FontSize="12" TextColor="Yellow" />
+                            <Label Text="{Binding Description}" FontSize="12" LineBreakMode="TailTruncation" TextColor="Yellow"/>
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+            </CollectionView.ItemTemplate>
+        </CollectionView>
+        <Button Clicked="inputCal" x:Name="CalBttn" Text="Input Calender" HorizontalOptions="Fill"/>
+    </VerticalStackLayout>
+</ContentPage>

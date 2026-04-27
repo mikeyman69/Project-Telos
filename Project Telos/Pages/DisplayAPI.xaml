@@ -1,0 +1,45 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Project_Telos.Pages.DisplayAPI"
+             Title="DisplayAPI"
+             BackgroundColor="Black">
+    
+    <VerticalStackLayout>
+        <Label 
+          Text="Random data"
+           VerticalOptions="Center" 
+            HorizontalOptions="Center"
+            FontSize="Title"
+            TextColor="Yellow"/>
+        
+        <Button 
+         Text="Fetch random data"
+         Clicked="OnFetchApiDataClicked"
+          VerticalOptions="Center" 
+         HorizontalOptions="Center"/>
+
+        <Label 
+         Margin="9"
+         Text="Status"
+         x:Name="ApiStatus"
+         TextColor="Yellow"
+         FontAttributes="Bold"
+         HorizontalOptions="Center"/>
+
+        <ScrollView>
+            <CollectionView x:Name="ApiDataCollectionView" >
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <StackLayout Padding="10">
+                            <Label Text="{Binding name}" FontSize="Medium" TextColor="Yellow" />
+                            <Label Text="{Binding langauge}" FontSize="Medium" TextColor="Yellow" />
+                            <Label Text="{Binding id}" FontSize="Medium" TextColor="Yellow" />
+                            <Label Text="{Binding bio}" FontSize="Medium" TextColor="Yellow" />
+                        </StackLayout>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        </ScrollView>
+    </VerticalStackLayout>
+</ContentPage>

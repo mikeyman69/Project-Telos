@@ -1,0 +1,38 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Project_Telos.PrevGoals"
+             Title="Previous Goals"
+             BackgroundColor="Black">
+    <VerticalStackLayout>
+        <Label 
+            Text="Previous Goals"
+            VerticalOptions="Center" 
+            HorizontalOptions="Center"
+            FontSize="25"
+            TextColor="Yellow"
+            TextDecorations="Underline"/>
+
+       
+            <CollectionView x:Name="PrevGoalView" ItemsSource="{Binding GoalItemCollection}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                    <Border BackgroundColor="DimGrey">
+                        <VerticalStackLayout Padding="5">
+                            <Label Text="{Binding Goal}" FontAttributes="Bold" TextColor="Yellow"/>
+                            <Label Text="{Binding Details}" FontSize="12" TextColor="Yellow"/>
+                            <Label Text= "{Binding DateCreated}" FontSize="12" TextColor="Yellow"/>
+                            <Label Text= "{Binding DateCompleted}" FontSize="12" TextColor="Yellow"/>
+                            <Button BackgroundColor ="Transparent" BorderColor="Yellow" BorderWidth="2" 
+                          HeightRequest="50" WidthRequest="100" 
+                          Clicked="OnGoalDelete"
+                          CommandParameter="{Binding .}"
+                          Margin="4" HorizontalOptions="Start" Text="Delete" FontSize="14"/>
+                        </VerticalStackLayout>
+                    </Border>
+                </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+        
+    </VerticalStackLayout>
+</ContentPage>

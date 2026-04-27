@@ -1,0 +1,76 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Project_Telos.SettingsPage"
+             Title="Settings"
+             BackgroundColor="Black"
+             >
+    <VerticalStackLayout Padding="20" Spacing="16">
+        
+        <Label 
+            Text="Settings"
+            VerticalOptions="Center" 
+            HorizontalOptions="Center"
+            TextColor="Yellow"
+            FontSize="Title"/>
+
+        <StackLayout Orientation="Vertical">
+            <Entry 
+            Placeholder="Enter your name"
+            VerticalOptions="Center" 
+            HorizontalOptions="Center"
+            TextColor="Yellow"
+            Text="{Binding UserName}" />
+
+        <Editor
+          Placeholder="Enter your Bio"
+          VerticalOptions="Center" 
+          HorizontalOptions="Center"
+          HeightRequest="50"
+          TextColor="Yellow"
+          Text="{Binding UserBio}" />
+
+        <Entry
+            Placeholder="Enter your age"
+            VerticalOptions="Center"
+            HorizontalOptions="Center"
+            Keyboard="Numeric"
+            TextColor="Yellow"
+            Text="{Binding UserAge}" />
+        </StackLayout>
+
+        <Label Text="{Binding MaxItemCount, StringFormat='Max items being displayed: {0:0}'}" HorizontalOptions="Center" TextColor="Yellow" />
+
+        <Stepper 
+            x:Name="MaxItemStepCount"
+            Minimum="3"
+            Maximum="12"
+            Increment="1"
+            Value="{Binding MaxItemCount, Mode=TwoWay}"
+            VerticalOptions="Center" 
+            HorizontalOptions="Center" 
+            Background="Yellow"/>
+
+        <HorizontalStackLayout VerticalOptions="Center" HorizontalOptions="Center">
+            <Label Text="Dark theme" VerticalOptions="Center" TextColor="Yellow" />
+            <Switch
+                IsToggled="{Binding IsDarkTheme}"
+                VerticalOptions="Center" 
+                HorizontalOptions="Center"/>
+        </HorizontalStackLayout>
+        
+        <Label 
+       Text="Reset settings."
+       TextColor="Yellow"
+       VerticalOptions="Center" 
+       HorizontalOptions="Center"
+       FontSize="Body"/>
+
+        <Button
+       Text="Reset"
+       Command="{Binding ClickCommand}"
+       HorizontalOptions="Center" 
+       VerticalOptions="Center"/>
+
+    </VerticalStackLayout>
+</ContentPage>

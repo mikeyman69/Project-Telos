@@ -1,0 +1,112 @@
+﻿<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Project_Telos.MainPage"
+             BackgroundColor="Black">
+
+    <ScrollView>
+        <VerticalStackLayout
+            Padding="30,0"
+            Spacing="15">
+            
+            <Label
+                Text="Progress Tacker"
+                TextDecorations="Underline"
+                Style="{StaticResource Headline}"
+                SemanticProperties.HeadingLevel="Level1"
+                TextColor="yellow"
+                FontAttributes="Bold"/>
+
+            <VerticalStackLayout x:Name ="LoadingGrid">
+                <Label x:Name="percentageLabel" Text="{Binding GoalPercent}" TextColor="Yellow" FontSize="20" HorizontalOptions="Start"></Label>
+                <ProgressBar x:Name="MyProgressBar" 
+                      Progress="0.01" 
+                      Margin="10"
+                      ProgressColor="Green"
+                      ScaleY="10"/>
+             </VerticalStackLayout>
+
+           <VerticalStackLayout Spacing="20">
+             <Entry
+             Placeholder="1. Enter a goal here!"
+             x:Name="GoalEntry"
+             TextColor="Black"
+             FontAttributes="Bold"
+             BackgroundColor="Yellow"
+              />
+
+             <Editor
+             Placeholder="2. Enter any details here!"
+             x:Name="GoalEntryDetails"
+             TextColor="Black"
+             FontAttributes="Bold"
+             BackgroundColor="Yellow"
+             />
+
+                <Border BackgroundColor="Yellow">
+                    <StackLayout>
+                        <Label Text="Select goal type (Optional):" FontSize="Small" TextColor="Black" TextDecorations="Underline"/>
+                    <RadioButton Content="Lifestyle" GroupName="1" CheckedChanged= "Type" TextColor="Black"/>
+                    <RadioButton Content="Project" GroupName="1"   CheckedChanged="Type" TextColor="Black" />
+                        <RadioButton Content="Social" GroupName="1"    CheckedChanged="Type" TextColor="Black"/>
+                        <RadioButton Content="Career" GroupName="1"   CheckedChanged="Type" TextColor="Black" />
+                    
+                  </StackLayout>
+                </Border>
+              
+                <Button x:Name="EntryBttn"
+                 Text="3. Add a new goal!" 
+                 SemanticProperties.Hint="Click here to add a goal!"
+                 Clicked="OnEntryClicked"
+                 HorizontalOptions="Fill"
+                  WidthRequest="150"
+                 ContentLayout="Right, 10"/>
+            </VerticalStackLayout>
+            
+            <SearchBar x:Name="Searchbar" Placeholder="Search Goals" TextChanged="SearchChange" TextColor="Black" BackgroundColor="Yellow"/>
+            <Label x:Name="StatusText" TextColor="Red" FontSize="12" Text=""/>
+            <CollectionView x:Name="ProjectItemsCollectionView"
+                            ItemsSource="{Binding GoalItemCollection}">
+                <CollectionView.ItemTemplate>
+                    <DataTemplate>
+                        <Border BackgroundColor="DimGrey" StrokeThickness="3">
+                            <VerticalStackLayout Padding="5">
+                            <VerticalStackLayout.GestureRecognizers>
+                                <TapGestureRecognizer Tapped="OnEntryTapped" CommandParameter="{Binding .}"/>
+                            </VerticalStackLayout.GestureRecognizers>
+                            <Label Text="{Binding Goal}" FontAttributes="Bold" TextColor="Yellow"/>
+                            <Label Text="{Binding Details}" FontSize="12" TextColor="Yellow"/>
+                            <Label Text="{Binding Type}" FontSize="12" TextColor="Yellow"/>
+                            <Label Text="{Binding DateCreated}" TextColor="Yellow" FontSize="10"/>
+                            <Button BackgroundColor ="Transparent" BorderColor="Yellow" BorderWidth="2" 
+                                    HeightRequest="20" WidthRequest="10" 
+                                    Clicked="OnGoalClicked"
+                                    CommandParameter="{Binding .}"
+                                    Margin="4" HorizontalOptions="Start" Text="X" FontSize="14"/>
+                        </VerticalStackLayout>
+                        </Border>
+                    </DataTemplate>
+                </CollectionView.ItemTemplate>
+            </CollectionView>
+
+            <Label Text="Sort by:" TextColor="Yellow" FontSize="20" TextDecorations="Underline"/>
+            <Border BackgroundColor="Yellow" StrokeThickness="2" HorizontalOptions="Fill" >
+                <StackLayout Orientation="Horizontal" HorizontalOptions="Start" Spacing="3">
+                    <RadioButton Content="Lifestyle" GroupName="1" CheckedChanged= "SortLife" TextColor="Black" />
+                    <RadioButton Content="Project" GroupName="1" CheckedChanged="SortProject" TextColor="Black" />
+                    <RadioButton Content="Social" GroupName="1" CheckedChanged="SortSocial" TextColor="Black" />
+                    <RadioButton Content="Career"  GroupName="1" CheckedChanged="SortCareer" TextColor="Black"/>
+                </StackLayout>
+            </Border>
+            <Image
+                Source="enclave_logo.png"
+                Aspect="AspectFit"
+                HeightRequest="200"
+                WidthRequest="200"
+                />
+
+            
+        </VerticalStackLayout>
+    </ScrollView>
+
+</ContentPage>

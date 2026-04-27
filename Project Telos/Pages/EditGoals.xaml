@@ -1,0 +1,43 @@
+<?xml version="1.0" encoding="utf-8" ?>
+<ContentPage xmlns="http://schemas.microsoft.com/dotnet/2021/maui"
+             xmlns:x="http://schemas.microsoft.com/winfx/2009/xaml"
+             x:Class="Project_Telos.Pages.EditGoals"
+             Title="EditGoals"
+             BackgroundColor="Black">
+    <VerticalStackLayout>
+        <Label 
+            Text="Edit Goal"
+            VerticalOptions="Center" 
+            HorizontalOptions="Center"
+            TextColor="Yellow"
+            FontSize="Title"
+            Margin="3"/>
+
+        <Entry
+        Placeholder="Enter a goal here!"
+        x:Name="NewGoalEntry"
+        TextColor="Yellow"/>
+
+        <Entry
+         Placeholder="Enter any details here!"
+        x:Name="NewGoalEntryDetails"
+        TextColor="Yellow"/>
+
+        <Button
+      x:Name="SaveBttn"
+      Text="Save Entry" 
+      SemanticProperties.Hint="Click here to add a goal!"
+      Clicked="OnEntrySaved"
+      WidthRequest="380"
+      Margin ="25"/>
+
+        <Button
+      x:Name="DeleteEntryBttn"
+      Text="Delete Entry" 
+      SemanticProperties.Hint="Click here to delete a goal!"
+      Clicked="OnEntryDeleted"
+      WidthRequest="380"
+     Margin="1"/>
+     
+    </VerticalStackLayout>
+</ContentPage>
